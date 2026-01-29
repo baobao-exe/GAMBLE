@@ -1,0 +1,278 @@
+<!DOCTYPE html>
+<html>
+    <head>
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+        <title>THE GAMBLING HOUSE</title>
+        <link href="GAMLE.css" rel="stylesheet" type="text/css" media="all">
+    </head>
+    <body onload="tick(), tickSlow()">
+        <div class="page" id="casino">
+             <div id="wallet" onmouseover="select('wallet')" onmouseout="deselect('wallet')">
+                <img class=wallet style="z-index:2;" src="assets/ui/wallet.webp">
+                <p style="z-index:3;" id="money"></p>
+                <img class=wallet style="z-index:4;"src="assets/ui/wallet-over.webp">
+            </div>
+            <div id="phone" onclick="openPhone()">
+                <img src="assets/ui/nokia.png">
+            </div>
+            <div id="open-phone" class="away">
+                <div id="phone-screen">
+                    <h1 id="phone-screen-header">messages</h1>
+                    <div id="phone-screen-money"></div>
+                    <div class="phone-screen active-screen" id="phone-screen-messages">
+                        <div class="phone-screen-options" onclick="openScreen('bank')">
+                            <div class="phone-screen-selector">></div>
+                            <p>BANK</p>
+                        </div>
+                        <div class="phone-screen-options" onclick="openScreen('wife')">
+                            <div class="phone-screen-selector">></div>
+                            <p>WIFE</p>
+                        </div>
+                        <div class="phone-screen-options" onclick="openScreen('work')">
+                            <div class="phone-screen-selector">></div>
+                            <p>WORK</p>
+                        </div>
+                        <div class="phone-screen-options" onclick="openScreen('ma')">
+                            <div class="phone-screen-selector">></div>
+                            <p>MA</p>
+                        </div>
+                    </div>
+                    <div class="phone-screen messages" id="phone-screen-bank" onclick="sendMessage('bank')">
+                        <div class="phone-screen-message-left">alright fine</div>
+                        <div class="phone-screen-message-right">but were frens</div>
+                        <div class="phone-screen-message-left">bcs of u</div>
+                        <div class="phone-screen-message-left">lose my job man</div>
+                        <div class="phone-screen-message-left">im gonna like</div>
+                        <div class="phone-screen-message-right">one more?</div>
+                        <div class="phone-screen-message-right">sry</div>
+                        <div class="phone-screen-message-right">accident</div>
+                        <div class="phone-screen-message-left">how</div>
+                        <div class="phone-screen-message-left">what the fuck</div>
+                        <div class="phone-screen-message-right">please</div>
+                        <div class="phone-screen-message-right">pretty pelase</div>
+                        <div class="phone-screen-message-right">one more mortgage</div>
+                        <div class="phone-screen-message-right">sorry lost it</div>
+                        <div class="phone-screen-message-right">yayy</div>
+                        <div class="phone-screen-message-left">fine</div>
+                        <div class="phone-screen-message-right">:(?</div>
+                        <div class="phone-screen-message-right">one more time</div>
+                        <div class="phone-screen-message-left">no more</div>
+                    </div>
+                    <div class="phone-screen messages" id="phone-screen-wife">
+                        <div class="phone-screen-message-left">nobody wants you around</div>
+                        <div class="phone-screen-message-left">go gamble your life away</div>
+                        <div class="phone-screen-message-left">go</div>
+                        <div class="phone-screen-message-left">and the kids</div>
+                        <div class="phone-screen-message-left">he takes better care of me</div>
+                        <div class="phone-screen-message-left">for dave</div>
+                        <div class="phone-screen-message-left">im leaving you</div>
+                        <div class="phone-screen-message-left">stay at the casino all day</div>
+                        <div class="phone-screen-message-left">dont come home</div>
+                        <div class="phone-screen-message-left">not to marry you</div>
+                        <div class="phone-screen-message-left">when we first met</div>
+                        <div class="phone-screen-message-left">your mother warned me</div>
+                        <div class="phone-screen-message-left">dont come back</div>
+                        <div class="phone-screen-message-left">you know what</div>
+                        <br>
+                        <div class="phone-screen-message-left">the kids miss u</div>
+                        <div class="phone-screen-message-left">are u at the casino again</div>
+                        <div class="phone-screen-message-left">honey</div>
+                        <div class="phone-screen-message-left">when r u coming home</div>
+                    </div>
+                    <div class="phone-screen messages" id="phone-screen-work">
+                        
+                        <div class="phone-screen-message-right">IT WAS RED LETSGOO</div>
+                        <div class="phone-screen-message-right">red or black</div>
+                        <div class="phone-screen-message-left">You need to be here in an hour.</div>
+                        <div class="phone-screen-message-right">gonna make it 700</div>
+                        <div class="phone-screen-message-right">
+                            <img src="assets/camera-today.png">
+                        </div>
+                        <div class="phone-screen-message-right">up 350</div>
+                        <div class="phone-screen-message-left">You're scheduled for a double shift.</div>
+                        <div class="phone-screen-message-right">not comin in today</div>
+                    </div>
+                    <div class="phone-screen messages" id="phone-screen-ma">
+                        <div class="phone-screen-message-system">This number has blocked you.</div>
+                    </div>
+                </div>
+                <div id="phone-screen-nav">
+                        <button onclick="closePhone()"><img src="assets/icons/close.png"</button>
+                        <button onclick="openScreen('messages')"><img src="assets/icons/messages.png"></button>
+                </div>
+                <img src="assets/ui/nokia.png">
+            </div>
+            <div id="slot-area">
+                <div id="slot-machine" class="machine">
+                    <img id="slot-src" src="assets/slot-machine.webp">
+                    <div id="slot-spinners">
+                        <img class="slot" id="slot-1" src="assets/food/food2000.webp">
+                        <img class="slot" id="slot-2" src="assets/food/food5000.webp">
+                        <img class="slot" id="slot-3" src="assets/food/food29000.webp">
+                        <img class="slot" id="slot-4" src="assets/food/food33000.webp">
+                        <img class="slot" id="slot-5" src="assets/food/food9000.webp">
+                    </div>
+                        <img id="slot-stick" src="assets/slot-stick.webp">
+                        <div id="slot-button" onmouseover="select('slot-stick')" onmouseout="deselect('slot-stick')" onclick="playSlots()" ></div>
+                    <h1 id="slot-title">The Absentee</h1>
+                    <div class="slot-controls">
+                        <input type="range" min="1" max="" value="30" class="slider" id="slot-slider">
+                        <br>
+                        <p class="inline"><b>Insert: $</b></p>
+                        <p class="inline" id="slot-insert"></p>
+                    </div>
+                    <div id="slot-log">
+                        <div id="slot-log-messages">
+                            <p>COME UP AND GAMBLE YOUR SAVINGS AWAY!</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </body>
+</html>
+<script>
+var zeroCount = 0;
+var money = 400;
+var gambleSlots = null;
+var slotsArray = [2, 5, 29, 33, 9];
+
+let slotsCount = new Array(40).fill(0);
+
+
+function select(id) {
+    document.getElementById(id).classList.add("selected");
+}
+function deselect(id) {
+    document.getElementById(id).classList.remove("selected");
+}
+
+
+function openPhone() {
+    document.getElementById("phone-screen-money").innerHTML = "$" + money;
+    document.getElementById("phone").classList.add("away");
+    document.getElementById("open-phone").classList.remove("away");
+    
+}
+function closePhone() {
+    document.getElementById("phone").classList.remove("away");
+    document.getElementById("open-phone").classList.add("away");
+}
+function openScreen(screen) {
+    document.getElementsByClassName("active-screen")[0].classList.remove("active-screen");
+    document.getElementById("phone-screen-" + screen).classList.add("active-screen");
+    document.getElementById("phone-screen-header").innerHTML = screen;
+}
+
+
+
+
+function tick() {
+    document.getElementById("slot-insert").innerHTML = document.getElementById("slot-slider").value;
+    document.getElementById("money").innerHTML = money;
+    document.getElementById("slot-slider").max = money;
+    setTimeout(tick, 100);
+}
+function tickSlow() {
+    document.getElementById("slot-title").style.color = "rgb(245, 221, 66)";
+    setTimeout(() => {
+        document.getElementById("slot-title").style.color = "rgb(227, 20, 45)";
+    },3000);
+    setTimeout(tickSlow, 6000);
+}
+
+
+
+function playSlots() {
+    if (money >= 1) {
+        slotsLeverPull();
+        gambleSlots = document.getElementById("slot-slider").value;
+        money -=  gambleSlots
+        slots = setInterval(runSlots, 50);
+    } else {
+        document.getElementById("slot-log-messages").innerHTML += "<br><p>You have no funds! Get out of here!</p>";
+    }
+}
+
+function slotsLeverPull() {
+    document.getElementById("slot-stick").classList.add("pulled");
+    setTimeout (() => {
+        document.getElementById("slot-stick").classList.remove("pulled");
+},400);
+}
+
+function machineShake(machine) {
+    document.getElementById(machine + "-machine").classList.add("shake1");
+    setTimeout(() => {
+        document.getElementById(machine + "-machine").classList.remove("shake1");
+        document.getElementById(machine + "-machine").classList.add("shake2");
+        setTimeout(() => {
+            document.getElementById(machine + "-machine").classList.remove("shake2");
+        },500)
+    },500)
+}
+
+
+function runSlots() {
+    document.getElementById("slot-button").onclick = stopSlots;
+    for (let i=0; i<5; i++) {
+        slotsArray[i] = Math.floor(Math.random() * 18) + 1;    
+        document.getElementById("slot-" + (i+1) ).src = "assets/food/food" + slotsArray[i] + "000.webp";
+    }
+}
+
+function stopSlots() {
+    slotsLeverPull()
+    document.getElementById("slot-button").onclick = playSlots;
+    clearInterval(slots);
+    for (let i=0; i<5; i++) {
+        for (let n=0; n<40; n++) {
+            if ( slotsArray[i] == n ) {
+                slotsCount[n] += 1;
+            }
+        }
+    }
+    setTimeout(() => {
+        var win = false;
+        var winningNo = null;
+        console.log(slotsCount)
+        for (let t=0; t<40; t++) {
+            if (slotsCount[t] > 1) {
+                win = true;
+                winningNo = slotsCount[t];
+            }
+        }
+        if (win == true) {
+            machineShake('slot');
+            oldmoney = money;
+            money +=  (gambleSlots)*(2**(winningNo - 1));
+            document.getElementById("slot-log-messages").innerHTML += "<br><p>MATCHED " + winningNo + "!! YOU WIN $" + (gambleSlots)*(2**(winningNo - 1)) + "!!!! (gambled $" + gambleSlots + ")</p>";
+        } else if (win == false) {
+            document.getElementById("slot-log-messages").innerHTML += "<br><p>You LOST!!! Now you only have $" + money + ". (gambled $" + gambleSlots + ")</p>";
+            if (money == 0) {
+                zeroCount += 1;
+                if (zeroCount == 1) { //first loss
+                    firstLoss()
+                }
+                if (zeroCount == 2) { //second loss
+                    secondLoss()
+                }
+            }
+        }
+        slotsCount = new Array(40).fill(0);
+    }, 10)
+    win = false;
+    document.getElementById("phone-screen-money").innerHTML = "$" + money;
+}
+
+
+function firstLoss() {
+    console.log("firstloss")
+    new Audio
+}
+
+
+
+
+</script>

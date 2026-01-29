@@ -1,0 +1,422 @@
+@property --select-color {
+    syntax: "<color>";
+    inherits: false;
+    initial-value: #efbc05;
+}
+
+@font-face {
+  font-family: pixel;
+  src: url(assets/dogicapixel.ttf);
+}
+
+html, body {
+    height: 100%;
+    margin:0;
+}
+
+.page {
+    display:block;
+    position:absolute;
+    width:100%;
+    height:100%;
+}
+#wallet {
+    position:fixed;
+    width:10%;
+    display:block;
+    top: 0%;
+    right:5%;
+    transition: all 0.3s;
+    opacity: 0.6;
+}
+.wallet {
+    position:absolute;
+    width:300%;
+    rotate: -25deg;
+}
+#wallet:hover {
+    transform: rotateZ(-30deg) translateY(40%);
+    opacity:1;
+}
+
+#money {
+    color:rgb(3, 15, 8);
+    font-size: 2rem;
+    position:relative;
+    display:block;
+    top:7vw;
+    transition: transform 0.3s, padding 0.3s, border 0.3s, filter 0s;
+}
+#wallet:hover #money {
+    
+    border:4px solid rgb(4, 41, 18);
+    background: #71AE88;
+    background: -webkit-linear-gradient(165deg, rgba(113, 174, 136, 1) 0%, rgba(33, 97, 55, 1) 78%, rgba(133, 214, 165, 1) 100%);
+    background: -moz-linear-gradient(165deg, rgba(113, 174, 136, 1) 0%, rgba(33, 97, 55, 1) 78%, rgba(133, 214, 165, 1) 100%);
+    background: linear-gradient(165deg, rgba(113, 174, 136, 1) 0%, rgba(33, 97, 55, 1) 78%, rgba(133, 214, 165, 1) 100%);
+    padding:20px 40px 20px 40px;
+    transform: translateY(-10vw);
+}
+
+
+
+#casino {
+    
+    background-color: rgb(63, 16, 16);
+    width:100%;
+    height:100%;
+}
+
+#open-phone{
+    position:fixed;
+    display:block;
+    top:1vh;
+    right:-10%;
+    width:fit-content;
+    margin:auto;
+    transition: transform 1s;
+    z-index:5;
+}
+#open-phone img{
+    width:80%;
+    position:relative;
+    -webkit-filter: drop-shadow(5px 5px 100px #00000945)
+                    drop-shadow(-5px 5px 100px #00000945)
+                    drop-shadow(5px -5px 100px #00000945)
+                    drop-shadow(-5px -5px 100px #00000945);
+    filter: drop-shadow(5px 5px 100px #00000945)
+                    drop-shadow(-5px 5px 100px #00000945)
+                    drop-shadow(5px -5px 100px #00000945)
+                    drop-shadow(-5px -5px 100px #00000945);
+}
+#open-phone.away {
+    transform:translateY(100%);
+    transition: all 1s;
+}
+#phone-screen{
+    z-index:1;
+    position:absolute;
+    display: block;
+    width:45%;
+    height:18.5%;
+    left:17%;
+    top:28%;
+    font-family:pixel;
+    color:#0a1207;
+    padding:5px;
+}
+#phone-screen h1 {
+    font-size: 1.1rem;
+}
+#phone-screen p {
+    margin-left:0.5rem;
+    cursor: pointer;
+    display:inline-block;
+}
+#phone-screen .phone-screen-selector {
+    display:inline-block;
+    margin-left:-0.9rem;
+}
+#phone-screen .phone-screen-options:hover .phone-screen-selector{
+    transform: translateX(1rem);
+    transition:.3s;
+}
+#phone-screen-money {
+    position:absolute;
+    display:block;
+    top:15px;
+    right:15px;
+    border:3px solid rgb(10, 18, 7);
+}
+.phone-screen {
+    position:absolute;
+    width:100%;
+    height:63%;
+    top:16%;
+    display:none;
+}
+.active-screen {
+    display:block;
+    overflow-y:scroll;
+    overflow-x:hidden;
+}
+.active-screen.messages {
+    display:flex;
+    flex-direction: column-reverse;
+    overflow:auto;
+}
+#phone-screen-nav {
+    position:absolute;
+    z-index:1;
+    margin:3px;
+    width:42%;
+    display: block;
+    left:18%;
+    top:calc(42.5% + 1vw);
+    font-family:pixel;
+    border:3px solid rgb(10, 18, 7);
+    background-color: rgb(98, 98, 98);
+}
+#phone-screen-nav button {
+    margin:2px;
+    border:3px solid rgb(10, 18, 7);
+    background-color: #00000000;
+    cursor: pointer;
+    height:100%;
+    font-family:pixel;
+    overflow: hidden;
+}
+#phone-screen-nav button img {
+    width:100%;
+}
+#phone-screen-header {
+    text-transform:uppercase;
+}
+.phone-screen-message-left {
+    position:relative;
+    margin:5px auto 5px 5px;
+    border:3px solid rgb(10, 18, 7);
+    padding:3px;
+    width:fit-content;
+}
+.phone-screen-message-right {
+    position:relative;
+    margin:5px 5px 5px auto;
+    text-align: right;
+    border:3px solid rgb(10, 18, 7);
+    padding:3px;
+    width:fit-content;
+}
+.phone-screen-message-system {
+    position:relative;
+    margin:auto;
+    text-align: center;
+    border:2px solid rgb(10, 18, 7);
+    padding:3px;
+    width:fit-content;
+}
+.phone-screen-message-right img {
+    width:fit-content;
+    margin:auto;
+}
+
+
+
+#phone {
+    position:fixed;
+    width:fit-content;
+    display:block;
+    bottom: -10%;
+    right:-5%;
+    transition: all 0.3s;
+}
+#phone img {
+    width:20vw;
+    max-width:160px;
+    rotate: 30deg;
+    opacity: 0.6;
+}
+#phone img:hover {
+    -webkit-filter: drop-shadow(2px 2px 0 var(--select-color))
+            drop-shadow(-2px 2px 0 var(--select-color))
+            drop-shadow(2px -2px 0 var(--select-color))
+            drop-shadow(-2px -2px 0 var(--select-color));
+    filter: drop-shadow(2px 2px 0 var(--select-color))
+            drop-shadow(-2px 2px 0 var(--select-color))
+            drop-shadow(2px -2px 0 var(--select-color))
+            drop-shadow(-2px -2px 0 var(--select-color));
+    transform:translateY(-10%) translateX(-40%) rotateZ(-15deg) scale(1.2);
+    transition: transform 0.5s;
+    opacity: 1;
+}
+#phone.away {
+    transform:translateY(100%) translateX(40%);
+    transition: all 0.3s;
+}
+
+
+
+
+#wallet {
+    display:flex;
+}
+#slot-area {
+    display: block;
+    position:relative;
+    top:30px;
+    left:10%;
+    width:fit-content;
+}
+.machine {
+    transition:transform 0.5s;
+}
+.shake1{
+    transform: rotateZ(-3deg);
+}
+.shake2{
+    transform: rotateZ(3deg);
+}
+.selected {
+    -webkit-filter: drop-shadow(2px 2px 0 var(--select-color))
+            drop-shadow(-2px 2px 0 var(--select-color))
+            drop-shadow(2px -2px 0 var(--select-color))
+            drop-shadow(-2px -2px 0 var(--select-color));
+    filter: drop-shadow(2px 2px 0 var(--select-color))
+            drop-shadow(-2px 2px 0 var(--select-color))
+            drop-shadow(2px -2px 0 var(--select-color))
+            drop-shadow(-2px -2px 0 var(--select-color));
+}
+#slot-machine {
+    color:rgb(255, 255, 255);
+    width:fit-content;
+    height:fit-content;
+}
+#slot-machine h1 {
+    position:absolute;
+    display:block;
+    z-index:2;
+    top:15px;
+    left:60px;
+    text-align: center;
+    color:rgb(0, 0, 0);
+    font-family: Brush Script MT, Brush Script Std, cursive;
+    transition: color 3s;
+}
+#slot-machine #slot-src {
+    z-index: 1 ;
+    position:absolute;
+    filter:drop-shadow(5px 15px 5px #1f0808ad);
+}
+#slot-spinners {
+    z-index: 1 ;
+    position:relative;
+    top:210px;
+    left:23px;
+}
+#slot-rules {
+    position:relative;
+    z-index:1;
+}
+#slot-slider {
+    -webkit-appearance: none;  /* Override default CSS styles */
+    appearance: none;
+}
+#slot-log {
+    position:absolute;
+    z-index:1;
+    display:flex;
+    flex-direction: column-reverse;
+    overflow:auto;
+    color:rgb(255, 255, 255);
+    top:105px;
+    left:20px;
+    width:230px;
+    height:50px;
+    padding:0;
+}
+@media screen  {
+    input[type='range'] {
+      overflow: hidden;
+      background-color: #00000000;
+    }
+    
+    input[type='range']::-webkit-slider-runnable-track {
+      height: 10px;
+      -webkit-appearance: none;
+      color: var(--select-color);
+      margin-top: -1px;
+    }
+    
+    input[type='range']::-webkit-slider-thumb {
+      -webkit-appearance: none;
+      height: 10px;
+      background: #00000000;
+      box-shadow: -80px 0 0 80px var(--select-color);
+    }
+
+}
+/** FF*/
+input[type="range"]::-moz-range-progress {
+  background-color: var(--select-color); 
+}
+input[type="range"]::-moz-range-track {  
+  background-color: #00000000;
+}
+/* IE*/
+input[type="range"]::-ms-fill-lower {
+  background-color: var(--select-color); 
+}
+input[type="range"]::-ms-fill-upper {  
+  background-color: #00000000;
+}
+
+
+#slot-log p {
+    margin:0;
+    text-align: center;
+}
+#slot-stick {
+    position:absolute;
+    left:-35px;
+    top:-90px;
+    z-index:0;
+    transition:transform 0.5s;
+}
+#slot-stick.pulled{
+    transform: rotateZ(40deg) translate(40px, -105px);
+    
+}
+#slot-button{
+    display:block;
+    position:absolute;
+    left:265px;
+    top:110px;
+    width:50px;
+    height:160px;
+    z-index:3;
+}
+.slot {
+    position:relative;
+    image-rendering: pixelated;
+    width:40px;
+    margin:0.5px;
+}
+.inline {
+    display:inline-block;
+}
+.slot-controls {
+    position:absolute;
+    color:rgb(255, 255, 255);
+    z-index:2;
+    width:fit-content;
+    top:360px;
+    left:50px;
+    text-align: center;
+}
+
+@media (orientation: portrait) {
+
+    .phone-screen {
+        position:absolute;
+        width:100%;
+        height:50%;
+        top:23%;
+    }
+    #money {
+    color:rgb(3, 15, 8);
+    font-size: 1.5rem;
+    position:relative;
+    display:block;
+    top:4vw;
+    transition: transform 0.3s, padding 0.3s, border 0.3s, filter 0s;
+    }
+    #wallet:hover #money {
+    border:4px solid rgb(4, 41, 18);
+    background: #71AE88;
+    background: -webkit-linear-gradient(165deg, rgba(113, 174, 136, 1) 0%, rgba(33, 97, 55, 1) 78%, rgba(133, 214, 165, 1) 100%);
+    background: -moz-linear-gradient(165deg, rgba(113, 174, 136, 1) 0%, rgba(33, 97, 55, 1) 78%, rgba(133, 214, 165, 1) 100%);
+    background: linear-gradient(165deg, rgba(113, 174, 136, 1) 0%, rgba(33, 97, 55, 1) 78%, rgba(133, 214, 165, 1) 100%);
+    padding:10px 20px 10px 20px;
+    transform: translateY(-15vw);
+}
+}
